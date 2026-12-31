@@ -9,11 +9,11 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "3", label: "AI / ML projects" },
-  { value: "94.6%", label: "AgriGuard accuracy" },
-  { value: "38", label: "disease classes" },
-  { value: "700+", label: "KVK centres" },
-  { value: "9", label: "passing tests" },
+  { value: "8.92", label: "CGPA" },
+  { value: "4", label: "projects built" },
+  { value: "1", label: "Azure certification" },
+  { value: "1", label: "storybook written" },
+  { value: "5", label: "certifications" },
 ];
 
 export const education = [
