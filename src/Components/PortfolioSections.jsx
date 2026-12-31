@@ -6,7 +6,6 @@ import {
   FiArrowUpRight,
   FiBriefcase,
   FiCheck,
-  FiCode,
   FiDownload,
   FiExternalLink,
   FiMapPin,
@@ -128,7 +127,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
-  const roles = ["AI Engineer", "Full-Stack Developer", "Lyricist"];
+  const roles = ["AI Engineer", "Full-Stack Developer"];
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -162,7 +161,7 @@ export function Hero() {
             <span className="type-caret" aria-hidden="true" />
           </Motion.div>
           <Motion.p variants={reveal} className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            I build AI and full-stack applications with Python, TensorFlow, FastAPI and React. I also write lyrics—bringing a storyteller&apos;s instinct to every product.
+            I build AI and full-stack applications with Python, TensorFlow, FastAPI and React. Writing lyrics and stories is a hobby I enjoy outside of tech.
           </Motion.p>
           <Motion.div variants={reveal} className="mt-9 flex flex-wrap gap-3">
             <a className="button-primary" href="#projects">View projects <FiArrowDownRight aria-hidden="true" /></a>
@@ -182,32 +181,16 @@ export function Hero() {
           className="relative mx-auto w-full max-w-[390px] lg:ml-auto"
         >
           <div className="hero-orbit absolute -inset-4 rounded-[2rem]" aria-hidden="true" />
-          <div className="relative rounded-[1.7rem] border border-line bg-card/80 p-5 shadow-2xl shadow-indigo-950/20 backdrop-blur-xl sm:p-6">
-            <div className="flex items-center justify-between border-b border-line pb-4">
-              <div className="flex gap-1.5" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                <span className="h-2 w-2 rounded-full bg-amber-300/80" />
-                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-              </div>
-              <span className="font-mono text-[10px] tracking-wide text-subtle">profile.js</span>
-              <FiCode className="text-accent" aria-hidden="true" />
-            </div>
-            <div className="space-y-4 py-6 font-mono text-xs leading-6 sm:text-sm">
-              <p><span className="text-indigo-400">const</span> <span className="text-cyan-400">engineer</span> = {"{"}</p>
-              <p className="pl-4"><span className="text-secondary">builds</span>: <span className="text-emerald-400">[&quot;AI&quot;, &quot;web&quot;]</span>,</p>
-              <p className="pl-4"><span className="text-secondary">studies</span>: <span className="text-amber-300">&quot;Computer Science&quot;</span>,</p>
-              <p className="pl-4"><span className="text-secondary">creates</span>: <span className="text-rose-300">&quot;with curiosity&quot;</span>,</p>
-              <p className="pl-4"><span className="text-secondary">writes</span>: <span className="text-violet-300">&quot;lyrics & stories&quot;</span></p>
-              <p>{"};"}</p>
-            </div>
-            <div className="rounded-xl border border-line bg-page/55 p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-xs font-medium text-secondary">Currently exploring</span>
-                <span className="font-mono text-[10px] text-accent">CURRENT FOCUS</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {["Applied AI", "Full-stack", "Human stories"].map((item) => <span key={item} className="code-chip">{item}</span>)}
-              </div>
+          <div className="relative overflow-hidden rounded-[1.7rem] border border-line bg-card shadow-2xl shadow-indigo-950/20">
+            <img
+              src="/profile.jpeg"
+              alt="Sanchay Manoj Yadav"
+              className="aspect-[4/5] w-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              <p className="text-xl font-semibold text-white">Sanchay Manoj Yadav</p>
+              <p className="mt-1 text-sm text-slate-200">Computer Science · VIT</p>
             </div>
             <div className="absolute -right-4 -top-5 hidden rounded-2xl border border-line bg-card px-4 py-3 shadow-xl sm:block">
               <span className="block font-mono text-[10px] text-muted">VIT · CGPA</span>
@@ -252,7 +235,7 @@ export function About() {
             I&apos;m a final-year Computer Science student at VIT, drawn to the space where <span className="text-primary">intelligent systems meet real-world needs.</span> From crop health to trading behavior, I build end-to-end products that turn complex ideas into approachable experiences.
           </p>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
-            Outside the code, I&apos;m a professional lyricist and writer. That creative practice helps me think about clarity, emotion and the small details that make a product resonate.
+            Outside the code, writing lyrics and stories is a hobby I enjoy. It helps me think about clarity, emotion and the small details that make a product resonate.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             {["Curious by default", "Builder mindset", "Story-led thinking"].map((item) => <span key={item} className="soft-chip">{item}</span>)}
@@ -384,10 +367,19 @@ export function Certifications() {
             onClick={() => setSelectedCertificate(cert)}
             aria-label={`View ${cert.name} certificate`}
             aria-haspopup="dialog"
-            className="glass-card flex min-h-[130px] w-full items-start gap-4 p-5 text-left transition hover:border-accent/50"
+            className="glass-card group relative isolate flex min-h-[150px] w-full items-start gap-4 overflow-hidden p-5 text-left transition hover:border-accent/50"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-page font-mono text-xs text-accent">{cert.mark}</span>
-            <div>
+            {cert.image && (
+              <img
+                src={cert.image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-105 object-cover opacity-25 blur-[1px] transition duration-500 group-hover:scale-110 group-hover:opacity-40"
+              />
+            )}
+            <span className="absolute inset-0 bg-gradient-to-r from-page/95 via-page/85 to-page/50" aria-hidden="true" />
+            <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-page/80 font-mono text-xs text-accent">{cert.mark}</span>
+            <div className="relative z-10">
               <h3 className="font-medium leading-6 text-primary">{cert.name}</h3>
               <p className="mt-2 text-xs text-muted">{cert.issuer}</p>
             </div>

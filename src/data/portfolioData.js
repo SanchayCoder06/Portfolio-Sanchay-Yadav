@@ -10,7 +10,7 @@ export const profile = {
 
 export const stats = [
   { value: "8.92", label: "CGPA" },
-  { value: "4", label: "projects built" },
+  { value: "5", label: "projects built" },
   { value: "1", label: "Azure certification" },
   { value: "1", label: "storybook written" },
   { value: "5", label: "certifications" },
@@ -130,14 +130,29 @@ export const projects = [
     code: "https://github.com/SanchayCoder06/Manoj-Yadav-Portfolio",
     tone: "rose",
   },
+  {
+    number: "05",
+    title: "Library Management System",
+    subtitle: "Student Seat & Payment Tracking",
+    description:
+      "An admin-focused web app for managing student seat assignments, recording payments, and tracking outstanding dues.",
+    stack: ["React", "JavaScript", "Node.js", "Express.js"],
+    result: "Admin seat & dues management",
+    bullets: [
+      "Admin tools for assigning and managing student seats.",
+      "Payment tracking makes outstanding student dues easy to review.",
+      "React frontend with a Node.js and Express backend.",
+    ],
+    tone: "violet",
+  },
 ];
 
 export const certifications = [
-  { name: "MERN Full Stack", issuer: "Ethnus", mark: "01", image: "", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/3168715/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
-  { name: "Azure Data Fundamentals", issuer: "Microsoft", mark: "02", image: "", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/1274751850/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
-  { name: "Introduction to Machine Learning", issuer: "NPTEL · Elite", mark: "03", image: "", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/484041253/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
-  { name: "The Bits and Bytes of Computer Networking", issuer: "Google", mark: "04", image: "https://media.licdn.com/dms/image/v2/D4D22AQEpOK4IB9Jjjg/feedshare-image-high-res/B4DZlbNfC9JAAs-/0/1758171887293?e=1800489600&v=beta&t=c44gehL-LxWpDVXj5UsPoZYYSzwvRzeZWl6DPvGh5NM", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/1530718795/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
-  { name: "Fundamentals of Digital Marketing", issuer: "Google", mark: "05", image: "", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/485013504/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "MERN Full Stack", issuer: "Ethnus", mark: "01", image: "/certificates/mern.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/3168715/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "Azure Data Fundamentals", issuer: "Microsoft", mark: "02", image: "/certificates/azure.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/1274751850/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "Introduction to Machine Learning", issuer: "NPTEL · Elite", mark: "03", image: "/certificates/nptel.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/484041253/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "The Bits and Bytes of Computer Networking", issuer: "Google", mark: "04", image: "/certificates/bits-and-bytes.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/1530718795/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "Fundamentals of Digital Marketing", issuer: "Google", mark: "05", image: "/certificates/digital-marketing.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/485013504/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
 ];
 
 export const activities = [
