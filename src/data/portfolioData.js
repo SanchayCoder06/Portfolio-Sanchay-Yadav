@@ -13,7 +13,7 @@ export const stats = [
   { value: "5", label: "projects built" },
   { value: "1", label: "Azure certification" },
   { value: "1", label: "storybook written" },
-  { value: "5", label: "certifications" },
+  { value: "6", label: "certifications" },
 ];
 
 export const education = [
@@ -153,6 +153,7 @@ export const certifications = [
   { name: "Introduction to Machine Learning", issuer: "NPTEL · Elite", mark: "03", image: "/certificates/nptel.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/484041253/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
   { name: "The Bits and Bytes of Computer Networking", issuer: "Google", mark: "04", image: "/certificates/bits-and-bytes.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/1530718795/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
   { name: "Fundamentals of Digital Marketing", issuer: "Google", mark: "05", image: "/certificates/digital-marketing.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/overlay/Certifications/485013504/treasury/?profileId=ACoAAERUMYwBl7X88v-pySAL9dGVlaspIAm9wIs" },
+  { name: "Deloitte Data Analytics Job Simulation", issuer: "Deloitte · Forage", mark: "06", image: "/certificates/deloitte-forage.jpg", link: "https://www.linkedin.com/in/sanchay-yadav-778abb27b/recent-activity/all/" },
 ];
 
 export const activities = [
