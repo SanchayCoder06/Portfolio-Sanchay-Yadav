@@ -1,16 +1,15 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 // Reusable Certificate Card
-const CertificateCard = ({ imgSrc, title, link }) => (
+const CertificateCard = ({ imgSrc, title, onClick }) => (
   <div className="group perspective">
-    <a
-      href={link || "#"}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block transform transition duration-500 group-hover:scale-105"
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`View ${title}`}
+      className="block w-full transform text-left transition duration-500 group-hover:scale-105"
     >
       <div className="relative bg-black/20 backdrop-blur-lg rounded-xl border border-gray-500/30 overflow-hidden">
-        
         <img
           src={imgSrc}
           alt={title}
@@ -26,13 +25,25 @@ const CertificateCard = ({ imgSrc, title, link }) => (
             {title}
           </h3>
         </div>
-
       </div>
-    </a>
+    </button>
   </div>
 );
 
 const Certifications = () => {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedCertificate(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCertificate]);
+
   const certificates = [
     {
       imgSrc: "https://media.licdn.com/dms/image/v2/D4D2DAQG33Zm5Moq2Zw/profile-treasury-document-images_1920/B4DZecyWoJGkAw-/1/1750682138922?e=1778716800&v=beta&t=bZ81mXVLSt2cfkWxMXz2YB4Jc3bPjUbegNhTda43QA8",
@@ -82,12 +93,48 @@ const Certifications = () => {
               key={index}
               imgSrc={cert.imgSrc}
               title={cert.title}
-              link={cert.link}
+              onClick={() => setSelectedCertificate(cert)}
             />
           ))}
         </div>
 
       </div>
+      {selectedCertificate && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCertificate.title}
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div
+            className="relative flex max-h-full max-w-full flex-col items-center gap-4"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate(null)}
+              aria-label="Close certificate"
+              className="self-end rounded bg-white px-3 py-1 font-semibold text-black"
+            >
+              Close
+            </button>
+            <img
+              src={selectedCertificate.imgSrc}
+              alt={selectedCertificate.title}
+              className="max-h-[80vh] max-w-full rounded object-contain"
+            />
+            <a
+              href={selectedCertificate.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline"
+            >
+              Open original certificate
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
