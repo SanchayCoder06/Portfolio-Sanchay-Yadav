@@ -359,20 +359,91 @@ export function Projects() {
 }
 
 export function Certifications() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedCertificate(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCertificate]);
+
   return (
     <RevealSection id="certifications" className="pt-28 md:pt-36">
       <SectionHeading eyebrow="04 — Learning in motion" title={<>Curiosity, <span className="gradient-text">made tangible.</span></>} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((cert) => (
-          <Motion.article variants={reveal} key={cert.name} className="glass-card flex min-h-[130px] items-start gap-4 p-5">
+          <Motion.button
+            type="button"
+            variants={reveal}
+            key={cert.name}
+            onClick={() => setSelectedCertificate(cert)}
+            aria-label={`View ${cert.name} certificate`}
+            aria-haspopup="dialog"
+            className="glass-card flex min-h-[130px] w-full items-start gap-4 p-5 text-left transition hover:border-accent/50"
+          >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-page font-mono text-xs text-accent">{cert.mark}</span>
             <div>
               <h3 className="font-medium leading-6 text-primary">{cert.name}</h3>
               <p className="mt-2 text-xs text-muted">{cert.issuer}</p>
             </div>
-          </Motion.article>
+          </Motion.button>
         ))}
       </div>
+      {selectedCertificate && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCertificate.name}
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div
+            className="flex max-h-[95vh] w-full max-w-5xl flex-col items-center gap-4 overflow-y-auto rounded-2xl border border-white/20 bg-slate-950/95 p-4 shadow-2xl sm:p-6"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex w-full items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-white">{selectedCertificate.name}</h3>
+                <p className="mt-1 text-sm text-slate-300">{selectedCertificate.issuer}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCertificate(null)}
+                aria-label="Close certificate"
+                className="shrink-0 rounded-lg border border-white/20 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-white/10"
+              >
+                Close
+              </button>
+            </div>
+            {selectedCertificate.image ? (
+              <img
+                src={selectedCertificate.image}
+                alt={`${selectedCertificate.name} certificate`}
+                className="max-h-[72vh] max-w-full rounded-lg bg-white object-contain p-1 shadow-xl"
+              />
+            ) : (
+              <p className="rounded-lg border border-white/10 bg-white/5 px-5 py-8 text-center text-sm text-slate-300">
+                Add this certificate&apos;s image URL to the <code>image</code> field in portfolioData.js to show it here.
+              </p>
+            )}
+            {selectedCertificate.link && (
+              <a
+                href={selectedCertificate.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-white underline underline-offset-4"
+              >
+                Open original certificate
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </RevealSection>
   );
 }

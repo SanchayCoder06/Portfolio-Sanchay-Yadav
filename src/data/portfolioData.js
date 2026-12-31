@@ -133,11 +133,11 @@ export const projects = [
 ];
 
 export const certifications = [
-  { name: "MERN Full Stack", issuer: "Ethnus", mark: "01" },
-  { name: "Azure Data Fundamentals", issuer: "Microsoft", mark: "02" },
-  { name: "Introduction to Machine Learning", issuer: "NPTEL · Elite", mark: "03" },
-  { name: "The Bits and Bytes of Computer Networking", issuer: "Google", mark: "04" },
-  { name: "Fundamentals of Digital Marketing", issuer: "Google", mark: "05" },
+  { name: "MERN Full Stack", issuer: "Ethnus", mark: "01", image: "", link: "" },
+  { name: "Azure Data Fundamentals", issuer: "Microsoft", mark: "02", image: "", link: "" },
+  { name: "Introduction to Machine Learning", issuer: "NPTEL · Elite", mark: "03", image: "", link: "" },
+  { name: "The Bits and Bytes of Computer Networking", issuer: "Google", mark: "04", image: "", link: "" },
+  { name: "Fundamentals of Digital Marketing", issuer: "Google", mark: "05", image: "", link: "" },
 ];
 
 export const activities = [
