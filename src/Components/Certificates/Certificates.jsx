@@ -101,28 +101,31 @@ const Certifications = () => {
       </div>
       {selectedCertificate && (
         <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label={selectedCertificate.title}
           onClick={() => setSelectedCertificate(null)}
         >
           <div
-            className="relative flex max-h-full max-w-full flex-col items-center gap-4"
+            className="relative flex max-h-[95vh] w-full max-w-5xl flex-col items-center gap-4 overflow-y-auto rounded-2xl border border-white/20 bg-slate-950/95 p-4 shadow-2xl sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setSelectedCertificate(null)}
-              aria-label="Close certificate"
-              className="self-end rounded bg-white px-3 py-1 font-semibold text-black"
-            >
-              Close
-            </button>
+            <div className="flex w-full items-center justify-between gap-4">
+              <h3 className="text-lg font-semibold text-white">{selectedCertificate.title}</h3>
+              <button
+                type="button"
+                onClick={() => setSelectedCertificate(null)}
+                aria-label="Close certificate"
+                className="shrink-0 rounded-lg border border-white/20 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-white/10"
+              >
+                Close
+              </button>
+            </div>
             <img
               src={selectedCertificate.imgSrc}
               alt={selectedCertificate.title}
-              className="max-h-[80vh] max-w-full rounded object-contain"
+              className="max-h-[72vh] max-w-full rounded-lg bg-white object-contain p-1 shadow-xl"
             />
             <a
               href={selectedCertificate.link}
