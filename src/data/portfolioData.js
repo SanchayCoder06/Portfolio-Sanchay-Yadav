@@ -5,7 +5,7 @@ export const profile = {
   education: "B.Tech Computer Science, VIT",
   expectedGraduation: "July 2027",
   cgpa: "8.92",
-  resume: "/Sanchay_Yadav_Resume_ATS.pdf",
+  resume: "/Sanchay_Yadav_Resume.pdf",
 };
 
 export const stats = [
